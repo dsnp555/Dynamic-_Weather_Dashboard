@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="weather-emoji"></div>
+            <div class="header-content">
+                <h1>Weather Dashboard</h1>
+                <p>Get real-time weather information for any location</p>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Enter city name..." id="cityInput">
+            <button class="search-btn" onclick="searchWeather()">Search</button>
+            <button class="location-btn" onclick="getCurrentLocation()">📍 Use My Location</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <p>🔄 Loading weather data...</p>
+        </div>
+
+        <div class="error" id="error">
+            <p id="errorMessage"></p>
+        </div>
+
+        <div class="api-notice" id="apiNotice">
+            <p><strong>API Setup Required:</strong> To use this weather dashboard with real data, you need to:</p>
+            <p>1. Get a free API key from <a href="https://openweathermap.org/api" target="_blank" style="color: #ffd700;">OpenWeatherMap</a></p>
+            <p>2. Replace 'YOUR_API_KEY_HERE' in the code with your actual API key</p>
+        </div>
+
+        <div class="weather-card" id="weatherCard">
+            <div class="current-weather">
+                <div class="weather-info">
+                    <h2 id="cityName">City Name</h2>
+                    <p class="date" id="currentDate">Date</p>
+                    <p class="temperature" id="temperature">25°C</p>
+                    <p class="description" id="description">Weather Description</p>
+                    <p class="feels-like" id="feelsLike">Feels like: 27°C</p>
+                </div>
+                <div class="weather-icon">
+                    <img id="weatherIcon" src="" alt="Weather Icon">
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <h3>Humidity</h3>
+                    <p id="humidity">65%</p>
+                </div>
+                <div class="detail-item">
+                    <h3>Wind Speed</h3>
+                    <p id="windSpeed">15 km/h</p>
+                </div>
+                <div class="detail-item">
+                    <h3>Pressure</h3>
+                    <p id="pressure">1013 hPa</p>
+                </div>
+                <div class="detail-item">
+                    <h3>Visibility</h3>
+                    <p id="visibility">10 km</p>
+                </div>
+                <div class="detail-item">
+                    <h3>UV Index</h3>
+                    <p id="uvIndex">5</p>
+                </div>
+                <div class="detail-item">
+                    <h3>Sunrise</h3>
+                    <p id="sunrise">06:30 AM</p>
+                </div>
+                <div class="detail-item">
+                    <h3>Sunset</h3>
+                    <p id="sunset">07:45 PM</p>
+                </div>
+            </div>
+
+            <div class="forecast-container">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Forecast items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
