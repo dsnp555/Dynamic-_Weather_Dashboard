@@ -1,5 +1,5 @@
 // Your OpenWeatherMap API key (replace with your actual key)
-const API_KEY = '7488e0572226c4d8292bf27d32dd937c';
+const API_KEY = process.env.API_KEY;
 const BASE_URL = 'https://api.openweathermap.org/data/2.5';
 
 // DOM elements
